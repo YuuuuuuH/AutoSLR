@@ -12,7 +12,7 @@ The planned outputs are a working system, reference annotations and experiments,
 
 | Step | Who | In | Removed | of which | Kept | of which |
 |---|---|---:|---:|---|---:|---|
-| 1. Title and abstract | Terra, on every paper | 16,248 | 13,503 | ✓ 13,495 right · ✗ 8 relevant lost | 2,745 | ✓ 737 relevant · ✗ 2,008 not relevant |
+| 1. Title and abstract | Terra | 16,248 | 13,503 | ✓ 13,495 right · ✗ 8 relevant lost | 2,745 | ✓ 737 relevant · ✗ 2,008 not relevant |
 | | **After step 1** | | | | **2,745** | ✓ 737 relevant · ✗ **2,008** not relevant |
 | During full text retrieval | | 2,745 | 19 | ✗ 1 relevant lost | 2,726 | |
 | 2. Full text | Terra | 2,726 | 1,105 | ✓ 1,070 right · ✗ 35 relevant lost | 1,621 | ✓ 701 relevant · ✗ 920 not relevant |
