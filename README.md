@@ -28,9 +28,8 @@ The planned outputs are a working system, reference annotations and experiments,
 Luna keeps half as many papers as Terra, but loses 96 relevant papers at step 1 against Terra's 8. Even at its most inclusive cutoff (include probability ≥ 0.01) it keeps 2,586 papers and still loses 24; its probabilities are coarse, so it cannot be tuned to Terra's recall.
 
 
-![Router + Terra screening flowchart](figures/router_terra.png)
 3. Router + Terra
-
+![Router + Terra screening flowchart](figures/router_terra.png)
 At each step the router (TF-IDF) looks first: it removes clear misses, keeps clear hits, and sends only the unsure papers to Terra.
 
 | Step | Who | In | Removed | of which | Kept | of which |
