@@ -18,7 +18,16 @@ The planned outputs are a working system, reference annotations and experiments,
 | 2. Full text | Terra | 2,726 | 1,105 | ✓ 1,070 right · ✗ 35 relevant lost | 1,621 | ✓ 701 relevant · ✗ 920 not relevant |
 | **Final** | | | | | **1,621** | **701 of 745 relevant (94.1%); 57% FP** |
 
-2. Router + Terra
+2. Luna the decision alone
+
+| Step | Who | In | Removed | of which | Kept | of which |
+|---|---|---:|---:|---|---:|---|
+| 1. Title and abstract | Luna | 16,248 | 14,805 | ✓ 14,709 right · ✗ **96** relevant lost | 1,443 | ✓ 649 relevant · ✗ 794 not relevant |
+| 2. Full text | not run yet | | | | | |
+
+Luna keeps half as many papers as Terra, but loses 96 relevant papers at step 1 against Terra's 8. Even at its most inclusive cutoff (include probability ≥ 0.01) it keeps 2,586 papers and still loses 24; its probabilities are coarse, so it cannot be tuned to Terra's recall.
+
+3. Router + Terra
 
 At each step the router (TF-IDF) looks first: it removes clear misses, keeps clear hits, and sends only the unsure papers to Terra.
 
