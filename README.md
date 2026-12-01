@@ -39,7 +39,15 @@ At each step the router (TF-IDF) looks first: it removes clear misses, keeps cle
 | During full text retrieval| | 2,593 | 56 | ✗ 1 relevant lost | 2,537 | |
 | 2. Full text | Router | 2,537 | 669 | ✓ 664 right · ✗ 5 relevant lost | 667 | ✓ 489 relevant · ✗ 178 not relevant |
 | | Terra| 1,201 | 422 | ✓ 396 right · ✗ 26 relevant lost | 779 | ✓ 215 relevant · ✗ 564 not relevant |
-| **Final** | | | | | **1,446** | **704 of 745 relevant (94.5%); 51% FP** |
+| **Final** | | | | | **1,446** | **704 of 745 relevant (94.5%); 53% FP** |
+
+| | Terra alone | Router + Terra |
+|---|---:|---:|
+| Relevant papers found | 701 | 702|
+| Papers in the final list | 1,621 | 1,503 |
+| Of which should not be there | 920 (57%) | **801 (53%)** |
+| Terra calls (step 1 + step 2) | 16,248 + 2,726 | **5,785 + 1,435** (−62%) |
+| Cost | $57.5 | **$26.1** (−55%) |
 
 
 ## Milestones
