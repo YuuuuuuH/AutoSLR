@@ -8,17 +8,29 @@ The planned outputs are a working system, reference annotations and experiments,
 
 ## Current Status
 
-recall: 78.6%; precision: 48.9%. The workload for full-text candidate processing increased by 60.8%
+1. Terra alone
 
-| Human | Human Full text | Terra | Numbers |
-|---|---|---|---|
-|Include|Include|Include|737|
-|Include|Include|Exclude|8|
-|Include|Exclude|Exclude|358|
-|Include|Exclude|Include|604|
-|Exclude|Exclude|Include|1404|
-|Exclude|Exclude|Exclude|13137|
+| Step | Who | In | Removed | of which | Kept | of which |
+|---|---|---:|---:|---|---:|---|
+| 1. Title and abstract | Terra, on every paper | 16,248 | 13,503 | ✓ 13,495 right · ✗ 8 relevant lost | 2,745 | ✓ 737 relevant · ✗ 2,008 not relevant |
+| | **After step 1** | | | | **2,745** | ✓ 737 relevant · ✗ **2,008** not relevant |
+| During full text retrieval | | 2,745 | 19 | ✗ 1 relevant lost | 2,726 | |
+| 2. Full text | Terra | 2,726 | 1,105 | ✓ 1,070 right · ✗ 35 relevant lost | 1,621 | ✓ 701 relevant · ✗ 920 not relevant |
+| **Final** | | | | | **1,621** | **701 of 745 relevant (94.1%); 57% FP** |
 
+2. Router + Terra
+
+At each step the router (TF-IDF) looks first: it removes clear misses, keeps clear hits, and sends only the unsure papers to Terra.
+
+| Step | Who | In | Removed | of which | Kept | of which |
+|---|---|---:|---:|---|---:|---|
+| 1. Title and abstract | Router | 16,248 | 10,020 | ✓ 10,018 right · ✗ 2 relevant lost | 443 | ✓ 281 relevant · ✗ 162 not relevant |
+| | Terra | 5,785 | 3,635 | ✓ 3,628 right · ✗ 7 relevant lost | 2,150 | ✓ 455 relevant · ✗ 1,695 not relevant |
+| | **After step 1** | | | | **2,593** | ✓ 736 relevant · ✗ **1,857** not relevant |
+| During full text retrieval| | 2,593 | 56 | ✗ 1 relevant lost | 2,537 | |
+| 2. Full text | Router | 2,537 | 669 | ✓ 664 right · ✗ 5 relevant lost | 667 | ✓ 489 relevant · ✗ 178 not relevant |
+| | Terra| 1,201 | 422 | ✓ 396 right · ✗ 26 relevant lost | 779 | ✓ 215 relevant · ✗ 564 not relevant |
+| **Final** | | | | | **1,446** | **704 of 745 relevant (94.5%); 51% FP** |
 
 
 ## Milestones
@@ -48,9 +60,9 @@ The planning target is completion by 28 March 2027, which before submission date
 | W6 | 2 Nov |Done|Implement AgentSLR| Comparable baseline|
 | W7 | 9 Nov |Done|Screening stage one of titles and abstracts|Results of inclusion and exclusion|
 | W8 | 16 Nov |Done|Retrieve PDF of included papers and run OCR|PDF files and OCR results|
-| W9 | 23 Nov |In Progress|Initial screening of the entire text|IResults of inclusion, exclusion and Scores|
-| W10 | 30 Nov |---|---|---|
-| W11 | 7 Dec |---|---|---|
+| W9 | 23 Nov |In Progress|Initial screening of the entire text|Results of inclusion, exclusion and Scores|
+| W10 | 30 Nov |Done|Improve with TF-IDF as filtering stage 1 |Improved results|
+| W11 | 7 Dec |Plan|Automated full-text retrieval: PMC → OpenAlex → Publisher TDM API|Agent MCP|
 | W12 | 14 Dec |---|---|---|
 | W13 | 21 Dec |---|---|---|
 | W14 | 28 Dec |---|---|---|
